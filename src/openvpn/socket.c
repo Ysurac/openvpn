@@ -642,7 +642,8 @@ create_socket_mptcp(struct addrinfo *addrinfo)
     {
         int on = 1;
         if (setsockopt(sd, SOL_SOCKET, SO_REUSEADDR,
-                       (void *) &on, sizeof(on)) < 0)
+                       (void *)&on, sizeof(on))
+            < 0)
         {
             msg(M_ERR, "TCP: Cannot setsockopt SO_REUSEADDR on TCP socket");
         }
@@ -705,21 +706,20 @@ create_socket(struct link_socket *sock, struct addrinfo *addr)
     else if (addr->ai_protocol == IPPROTO_TCP || addr->ai_socktype == SOCK_STREAM)
     {
 #if defined(ENABLE_MPTCP)
-      if(sock->info.multipath)
-      {
-	sock->sd = create_socket_mptcp(addr);
-	// Multipath TCP could fail because it is not enabled on this host
-	// Try regular TCP
-	if(sock->sd == -1)
-	{
-
-	  msg(M_NONFATAL, "Can't resolve MPTCP socket, fallback to TCP !");
-	  sock->sd = create_socket_tcp(addr);
-	}
-      }
-      else
-#endif	
-        sock->sd = create_socket_tcp(addr);
+        if (sock->info.multipath)
+        {
+            sock->sd = create_socket_mptcp(addr);
+            // Multipath TCP could fail because it is not enabled on this host
+            // Try regular TCP
+            if (sock->sd == -1)
+            {
+                msg(M_NONFATAL, "Can't resolve MPTCP socket, fallback to TCP !");
+                sock->sd = create_socket_tcp(addr);
+            }
+        }
+        else
+#endif
+            sock->sd = create_socket_tcp(addr);
     }
     else
     {

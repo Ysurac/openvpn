@@ -478,7 +478,7 @@ struct options
 
 #ifdef ENABLE_MPTCP
     bool enable_mptcp;
-#endif  
+#endif
     bool server_bridge_proxy_dhcp;
 
     bool server_bridge_defined;

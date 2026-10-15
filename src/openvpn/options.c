@@ -9313,7 +9313,7 @@ add_option(struct options *options, char *p[], bool is_inline, const char *file,
         }
         options->vlan_pvid = (uint16_t)vlan_pvid;
     }
-#if defined(ENABLE_MPTCP)   
+#if defined(ENABLE_MPTCP)
     else if (streq(p[0], "mptcp"))
     {
         VERIFY_PERMISSION(OPT_P_GENERAL);
