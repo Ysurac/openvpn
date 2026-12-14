@@ -1,3 +1,9 @@
+openvpn (2.7.10+mptcp) unstable; urgency=medium
+
+  * OpenVPN 2.7.10 with Multipath TCP support.
+
+ -- Ycarus (Yannick Chabanois) <ycarus@zugaina.org>  Mon, 14 Dec 2026 09:10:30 +0100
+
 openvpn (2.7.8+mptcp) unstable; urgency=medium
 
   * OpenVPN 2.7.8 with Multipath TCP support.
